@@ -21,6 +21,11 @@ def create_app() -> FastAPI:
         version="0.1.0",
         lifespan=lifespan,
         max_body_size=settings.max_body_size,
+        # Swagger UI "Authorize" button: log in via Keycloak using PKCE.
+        swagger_ui_init_oauth={
+            "clientId": settings.oidc_swagger_client_id,
+            "usePkceWithAuthorizationCodeGrant": True,
+        },
     )
     app.include_router(health.router)
     app.include_router(configuration_items.router)
