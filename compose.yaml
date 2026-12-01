@@ -1,0 +1,14 @@
+# Local development only: Keycloak in dev mode with the easy-cmdb realm imported.
+# Not suitable for production (in-memory/dev database, HTTP, default admin password).
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./keycloak/easy-cmdb-realm.json:/opt/keycloak/data/import/easy-cmdb-realm.json:ro

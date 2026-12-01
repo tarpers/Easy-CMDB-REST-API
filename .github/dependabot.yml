@@ -22,3 +22,11 @@ updates:
     groups:
       github-actions:
         patterns: ["*"]
+
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Wait for new releases to settle before proposing them (supply-chain safety).
+    cooldown:
+      default-days: 7

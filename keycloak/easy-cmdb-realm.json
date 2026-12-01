@@ -1,0 +1,178 @@
+{
+  "realm": "easy-cmdb",
+  "displayName": "Easy CMDB (local development)",
+  "enabled": true,
+  "sslRequired": "external",
+  "accessTokenLifespan": 300,
+  "registrationAllowed": false,
+  "bruteForceProtected": true,
+  "roles": {
+    "client": {
+      "easy-cmdb-api": [
+        {
+          "name": "reader",
+          "description": "List and read configuration items"
+        },
+        {
+          "name": "editor",
+          "description": "Reader, plus create and update"
+        },
+        {
+          "name": "admin",
+          "description": "Editor, plus delete"
+        },
+        {
+          "name": "discovery-agent",
+          "description": "Automated discovery: read, create and update"
+        }
+      ]
+    }
+  },
+  "clients": [
+    {
+      "clientId": "easy-cmdb-api",
+      "name": "Easy CMDB REST API",
+      "description": "Resource server. Holds the CMDB roles; cannot obtain tokens itself.",
+      "enabled": true,
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "protocol": "openid-connect"
+    },
+    {
+      "clientId": "easy-cmdb-swagger",
+      "name": "Easy CMDB API docs (Swagger UI)",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8000/docs/oauth2-redirect",
+        "http://127.0.0.1:8000/docs/oauth2-redirect"
+      ],
+      "webOrigins": [
+        "http://localhost:8000",
+        "http://127.0.0.1:8000"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "protocol": "openid-connect",
+      "protocolMappers": [
+        {
+          "name": "audience-easy-cmdb-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "easy-cmdb-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "easy-cmdb-discovery",
+      "name": "Easy CMDB discovery agent (example service account)",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "dev-only-discovery-secret",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "protocol": "openid-connect",
+      "protocolMappers": [
+        {
+          "name": "audience-easy-cmdb-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "easy-cmdb-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "reader",
+      "enabled": true,
+      "email": "reader@example.com",
+      "emailVerified": true,
+      "firstName": "Reader",
+      "lastName": "Test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "reader",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "easy-cmdb-api": [
+          "reader"
+        ]
+      }
+    },
+    {
+      "username": "editor",
+      "enabled": true,
+      "email": "editor@example.com",
+      "emailVerified": true,
+      "firstName": "Editor",
+      "lastName": "Test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "editor",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "easy-cmdb-api": [
+          "editor"
+        ]
+      }
+    },
+    {
+      "username": "admin",
+      "enabled": true,
+      "email": "admin@example.com",
+      "emailVerified": true,
+      "firstName": "Admin",
+      "lastName": "Test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "easy-cmdb-api": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "username": "service-account-easy-cmdb-discovery",
+      "enabled": true,
+      "serviceAccountClientId": "easy-cmdb-discovery",
+      "clientRoles": {
+        "easy-cmdb-api": [
+          "discovery-agent"
+        ]
+      }
+    }
+  ]
+}
